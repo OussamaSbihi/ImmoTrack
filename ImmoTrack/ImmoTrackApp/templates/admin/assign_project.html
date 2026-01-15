@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assign People – ImmoTrack Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #3498db;
+        --accent-color: #e74c3c;
+        --success-color: #27ae60;
+        --warning-color: #f39c12;
+        --light-color: #ecf0f1;
+        --dark-color: #1a252f;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .header {
+        background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+        color: white;
+        padding: 1.5rem 2rem;
+        box-shadow: var(--shadow);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .header h1 i {
+        color: var(--secondary-color);
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+
+    .user-info i {
+        color: var(--secondary-color);
+    }
+
+    .container {
+        flex: 1;
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--primary-color);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        margin-bottom: 2rem;
+    }
+
+    .back-btn:hover {
+        background: var(--dark-color);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-title {
+        color: var(--primary-color);
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .page-title i {
+        color: var(--secondary-color);
+        background: rgba(52, 152, 219, 0.1);
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .stats-badge {
+        background: var(--warning-color);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 3rem;
+    }
+
+    @media (max-width: 768px) {
+        .form-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+
+    .form-section {
+        background: white;
+        border-radius: 10px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+    }
+
+    .form-section h3 {
+        color: var(--primary-color);
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-section h3 i {
+        color: var(--secondary-color);
+    }
+
+    .form-group {
+        margin-bottom: 1.8rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.6rem;
+        font-weight: 600;
+        color: #555;
+        font-size: 0.95rem;
+    }
+
+    .form-group label i {
+        color: var(--secondary-color);
+        margin-right: 8px;
+        width: 20px;
+        text-align: center;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+        transition: var(--transition);
+        background: #fff;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+
+    .form-control:disabled {
+        background: #f8f9fa;
+        color: #666;
+        cursor: not-allowed;
+    }
+
+    .help-text {
+        font-size: 0.85rem;
+        color: #777;
+        margin-top: 0.4rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .help-text i {
+        color: var(--secondary-color);
+    }
+
+    .role-badge {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-left: 10px;
+    }
+
+    .role-promoteur {
+        background: rgba(52, 152, 219, 0.15);
+        color: var(--secondary-color);
+    }
+
+    .role-architecte {
+        background: rgba(155, 89, 182, 0.15);
+        color: #9b59b6;
+    }
+
+    .role-sous-traitant {
+        background: rgba(230, 126, 34, 0.15);
+        color: #e67e22;
+    }
+
+    .user-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0.5rem 0;
+    }
+
+    .user-email {
+        flex: 1;
+    }
+
+    .user-role {
+        font-size: 0.8rem;
+        color: #777;
+    }
+
+    .assignment-summary {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-top: 2rem;
+        border-left: 4px solid var(--secondary-color);
+    }
+
+    .assignment-summary h4 {
+        color: var(--primary-color);
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .summary-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.8rem;
+        padding: 0.5rem;
+        background: white;
+        border-radius: 5px;
+    }
+
+    .summary-item i {
+        color: var(--secondary-color);
+        width: 20px;
+        text-align: center;
+    }
+
+    .btn {
+        padding: 0.9rem 2rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: var(--success-color);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #219653;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+    }
+
+    .btn-secondary {
+        background: var(--secondary-color);
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #eee;
+    }
+
+    .recent-assignments {
+        background: white;
+        border-radius: 10px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        margin-top: 2rem;
+    }
+
+    .recent-assignments h3 {
+        color: var(--primary-color);
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .recent-assignments h3 i {
+        color: var(--secondary-color);
+    }
+
+    .assignments-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+    }
+
+    .assignment-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 1.2rem;
+        border-left: 4px solid var(--success-color);
+        transition: var(--transition);
+    }
+
+    .assignment-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .assignment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.8rem;
+    }
+
+    .assignment-project {
+        font-weight: 600;
+        color: var(--primary-color);
+        font-size: 1.1rem;
+    }
+
+    .assignment-date {
+        font-size: 0.8rem;
+        color: #777;
+        background: white;
+        padding: 0.2rem 0.5rem;
+        border-radius: 3px;
+    }
+
+    .assignment-details {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.5rem;
+    }
+
+    .assignment-details i {
+        color: var(--secondary-color);
+        width: 16px;
+    }
+
+    footer {
+        background: var(--dark-color);
+        color: #aaa;
+        text-align: center;
+        padding: 1.5rem;
+        font-size: 0.9rem;
+        margin-top: auto;
+    }
+
+    .notification {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: var(--success-color);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 5px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 1000;
+        max-width: 400px;
+        display: none;
+    }
+
+    .notification.error {
+        background: var(--accent-color);
+    }
+
+    .notification.info {
+        background: var(--secondary-color);
+    }
+
+    @media (max-width: 768px) {
+        .header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+            padding: 1.2rem;
+        }
+        
+        .container {
+            padding: 1.5rem;
+        }
+        
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .form-actions {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .assignments-list {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .required::after {
+        content: " *";
+        color: var(--accent-color);
+    }
+
+    .optgroup-label {
+        font-weight: 600;
+        color: var(--primary-color);
+        padding: 0.5rem 0.3rem;
+        background: #f8f9fa;
+        border-bottom: 1px solid #eee;
+    }
+
+    select option {
+        padding: 0.8rem;
+    }
+
+    .project-details {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 0.5rem;
+    }
+
+    .project-status {
+        font-size: 0.8rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 3px;
+        background: #f0f0f0;
+        color: #666;
+    }
+
+    .relation-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0.5rem 0.8rem;
+        background: var(--secondary-color);
+        color: white;
+        border-radius: 5px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-left: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1><i class="fas fa-user-tie"></i> ImmoTrack – Assign People</h1>
+    <div class="user-info">
+        <i class="fas fa-user-circle"></i>
+        <span>Administrator | Assignment Panel</span>
+    </div>
+</div>
+
+<div class="container">
+    <a href="/admin/panel/" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Admin Panel
+    </a>
+
+    <div class="page-header">
+        <h2 class="page-title"><i class="fas fa-link"></i> Assign People to Projects</h2>
+        <div class="stats-badge">
+            <i class="fas fa-project-diagram"></i>
+            <span>{{ projects|length }}</span> Active Projects
+        </div>
+    </div>
+
+    <form method="post" action="/admin/link/" id="assignForm">
+        {% csrf_token %}
+        
+        <div class="form-container">
+            <div class="form-section">
+                <h3><i class="fas fa-clipboard-list"></i> Project Selection</h3>
+                
+                <div class="form-group">
+                    <label for="project" class="required"><i class="fas fa-building"></i> Project</label>
+                    <select id="project" name="project" class="form-control" required>
+                        <option value="">Select a project...</option>
+                        {% for p in projects %}
+                            <option value="{{ p.p.id }}" data-status="{{ p.p.status }}">
+                                {{ p.p.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <div class="help-text">
+                        <i class="fas fa-info-circle"></i> Select the project to assign people to
+                    </div>
+                    <div class="project-details" id="project-details" style="display: none;">
+                        <span class="project-status" id="project-status"></span>
+                        <span id="project-location"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="user" class="required"><i class="fas fa-user"></i> User</label>
+                    <div id="user-list" class="form-control" tabindex="0" style="max-height:220px; overflow:auto; padding:0.6rem;">
+                        <div class="optgroup-label">Promoteurs</div>
+                        {% for u in promoteurs %}
+                        <label class="user-option"><input type="checkbox" name="user" value="{{ u.u.id }}" data-role="PROMOTEUR" data-email="{{ u.u.email }}" data-company="{{ u.u.entreprise }}"> <span class="user-email">{{ u.u.email }}</span> <span class="user-role">PROMOTEUR</span></label>
+                        {% endfor %}
+
+                        <div class="optgroup-label">Architectes</div>
+                        {% for u in architectes %}
+                        <label class="user-option"><input type="checkbox" name="user" value="{{ u.u.id }}" data-role="ARCHITECTE" data-email="{{ u.u.email }}" data-company="{{ u.u.entreprise }}"> <span class="user-email">{{ u.u.email }}</span> <span class="user-role">ARCHITECTE</span></label>
+                        {% endfor %}
+
+                        <div class="optgroup-label">Sous-traitants</div>
+                        {% for u in sous_traitants %}
+                        <label class="user-option"><input type="checkbox" name="user" value="{{ u.u.id }}" data-role="SOUS_TRAITANT" data-email="{{ u.u.email }}" data-company="{{ u.u.entreprise }}"> <span class="user-email">{{ u.u.email }}</span> <span class="user-role">SOUS-TRAITANT</span></label>
+                        {% endfor %}
+                    </div>
+                    <div class="help-text">
+                        <i class="fas fa-info-circle"></i> Select one or more users to assign to the project (hold Ctrl/Cmd)
+                    </div>
+                    <div class="user-details" id="user-details" style="display: none; margin-top: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="role-badge" id="user-role-badge"></span>
+                            <span id="user-company"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-tasks"></i> Assignment Details</h3>
+                
+                <div class="form-group">
+                    <label for="relation"><i class="fas fa-user-tag"></i> Role on Project</label>
+                    <select id="relation" name="relation" class="form-control" disabled>
+                        <option value="A_COMMANDE">Promoteur</option>
+                        <option value="A_DESIGNE">Architecte</option>
+                        <option value="TRAVAILLE_SUR">Sous-traitant</option>
+                    </select>
+                    <div class="help-text">
+                        <i class="fas fa-info-circle"></i> Auto-detected based on user's role
+                    </div>
+                </div>
+
+                <!-- Hidden relation field kept in sync with visible (disabled) select so value is submitted -->
+                <input type="hidden" name="relation" id="relation_hidden" />
+
+                <div class="assignment-summary">
+                    <h4><i class="fas fa-clipboard-check"></i> Assignment Summary</h4>
+                    <div class="summary-item">
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <strong>Project:</strong>
+                            <span id="summary-project">Not selected</span>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <strong>User:</strong>
+                            <span id="summary-user">Not selected</span>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <i class="fas fa-tag"></i>
+                        <div>
+                            <strong>Role:</strong>
+                            <span id="summary-role">Not determined</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-link"></i> Assign User to Project
+            </button>
+            <button type="reset" class="btn" onclick="resetForm()" style="background: #f0f0f0; color: #333;">
+                <i class="fas fa-redo"></i> Reset Form
+            </button>
+        </div>
+    </form>
+
+    <div class="recent-assignments">
+        <h3><i class="fas fa-history"></i> Recent Assignments</h3>
+        <div class="assignments-list" id="assignments-list">
+            <!-- Recent assignments will be loaded here -->
+            <div class="assignment-card">
+                <div class="assignment-header">
+                    <div class="assignment-project">Residence Les Pins</div>
+                    <div class="assignment-date">Today</div>
+                </div>
+                <div class="assignment-details">
+                    <i class="fas fa-user"></i>
+                    <span>alex.dubois@example.com</span>
+                </div>
+                <div class="assignment-details">
+                    <i class="fas fa-tag"></i>
+                    <span>Promoteur</span>
+                </div>
+            </div>
+            <div class="assignment-card">
+                <div class="assignment-header">
+                    <div class="assignment-project">Modern Loft Complex</div>
+                    <div class="assignment-date">Yesterday</div>
+                </div>
+                <div class="assignment-details">
+                    <i class="fas fa-user"></i>
+                    <span>sophie.martin@archdesign.com</span>
+                </div>
+                <div class="assignment-details">
+                    <i class="fas fa-tag"></i>
+                    <span>Architecte</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>ImmoTrack Admin Panel v2.4 | Assignment Module | © 2023 ImmoTrack. All rights reserved. | <i class="fas fa-shield-alt"></i> Secure Connection</p>
+</footer>
+
+<script type="application/json" id="project-data">
+{
+{% for p in projects %}
+    "{{ p.p.id }}": {
+        "name": "{{ p.p.name|escapejs }}",
+        "status": "{{ p.p.status|default:'Planned'|escapejs }}",
+        "location": "{{ p.p.location|default:'Not specified'|escapejs }}",
+        "linked_users": [
+            {% for uid in p.linked_users %}
+                "{{ uid }}"{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ]
+    }{% if not forloop.last %},{% endif %}
+{% endfor %}
+}
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // DOM elements
+        const userContainer = document.getElementById('user-list');
+        const projectSelect = document.getElementById('project');
+        const relationSelect = document.getElementById('relation');
+        const relationHidden = document.getElementById('relation_hidden');
+        const assignForm = document.getElementById('assignForm');
+        
+        // Summary elements
+        const summaryProject = document.getElementById('summary-project');
+        const summaryUser = document.getElementById('summary-user');
+        const summaryRole = document.getElementById('summary-role');
+        
+        // Details elements
+        const projectDetails = document.getElementById('project-details');
+        const projectStatus = document.getElementById('project-status');
+        const userDetails = document.getElementById('user-details');
+        const userRoleBadge = document.getElementById('user-role-badge');
+        const userCompany = document.getElementById('user-company');
+        
+        // Sample project data (in real app, this would come from server)
+        const projectData = JSON.parse(document.getElementById('project-data').textContent);
+
+        // Role mapping
+        const roleMap = {
+            'PROMOTEUR': {
+                value: 'A_COMMANDE',
+                display: 'Promoteur',
+                color: 'role-promoteur'
+            },
+            'ARCHITECTE': {
+                value: 'A_DESIGNE',
+                display: 'Architecte',
+                color: 'role-architecte'
+            },
+            'SOUS_TRAITANT': {
+                value: 'TRAVAILLE_SUR',
+                display: 'Sous-traitant',
+                color: 'role-sous-traitant'
+            }
+        };
+
+        // Function to update role based on selected user(s)
+        function updateRole() {
+            const selectedOptions = Array.from(userContainer.querySelectorAll('input[name="user"]:checked') || []);
+            const roles = Array.from(new Set(selectedOptions.map(o => o.dataset.role).filter(Boolean)));
+
+            if (roles.length === 1 && roleMap[roles[0]]) {
+                const role = roles[0];
+                relationSelect.value = roleMap[role].value;
+                relationHidden.value = roleMap[role].value;
+                relationSelect.disabled = true;
+
+                // Update summary for single role
+                summaryRole.innerHTML = `<span class="${roleMap[role].color}">${roleMap[role].display}</span>`;
+
+                // Update user details (show first user's company)
+                const first = selectedOptions[0];
+                userDetails.style.display = 'block';
+                userRoleBadge.className = `role-badge ${roleMap[role].color}`;
+                userRoleBadge.textContent = roleMap[role].display;
+                userCompany.textContent = first ? (first.dataset.company || 'No company specified') : '';
+            } else if (roles.length > 1) {
+                // Multiple roles selected
+                relationSelect.disabled = true;
+                relationHidden.value = '';
+                summaryRole.textContent = 'Multiple roles selected';
+                userDetails.style.display = 'none';
+            } else {
+                relationSelect.disabled = false;
+                relationHidden.value = relationSelect.value;
+                summaryRole.textContent = 'Not determined';
+                userDetails.style.display = 'none';
+            }
+
+            updateUserSummary();
+        }
+
+        // Function to update project details and disable already-assigned users
+        function updateProjectDetails() {
+            const projectId = projectSelect.value;
+
+            if (projectId && projectData[projectId]) {
+                const project = projectData[projectId];
+
+                // Update summary
+                summaryProject.textContent = project.name;
+
+                // Update details
+                projectDetails.style.display = 'flex';
+                projectStatus.textContent = project.status;
+                projectStatus.className = 'project-status';
+
+                // Add status-specific styling
+                if (project.status === 'Completed') {
+                    projectStatus.style.background = 'rgba(46, 204, 113, 0.2)';
+                    projectStatus.style.color = '#27ae60';
+                } else if (project.status === 'In Progress') {
+                    projectStatus.style.background = 'rgba(241, 196, 15, 0.2)';
+                    projectStatus.style.color = '#f1c40f';
+                } else {
+                    projectStatus.style.background = 'rgba(52, 152, 219, 0.2)';
+                    projectStatus.style.color = '#3498db';
+                }
+
+                // Disable checkboxes for users already linked to this project
+                const linked = new Set(project.linked_users || []);
+                const inputs = userContainer.querySelectorAll('input[name="user"]');
+                inputs.forEach(inp => {
+                    if (linked.has(inp.value)) {
+                        inp.checked = false;
+                        inp.disabled = true;
+                        inp.closest('label').classList.add('already-assigned');
+                        // add visual note
+                        if (!inp.closest('label').querySelector('.assigned-note')) {
+                            const note = document.createElement('span');
+                            note.className = 'assigned-note';
+                            note.style.marginLeft = '8px';
+                            note.style.color = '#888';
+                            note.textContent = '(already assigned)';
+                            inp.closest('label').appendChild(note);
+                        }
+                    } else {
+                        inp.disabled = false;
+                        const lab = inp.closest('label');
+                        if (lab) {
+                            lab.classList.remove('already-assigned');
+                            const note = lab.querySelector('.assigned-note');
+                            if (note) note.remove();
+                        }
+                    }
+                });
+
+            } else {
+                summaryProject.textContent = 'Not selected';
+                projectDetails.style.display = 'none';
+            }
+        }
+
+        // Function to update user summary (supports multiple selection)
+        function updateUserSummary() {
+            const selectedOptions = Array.from(userContainer.querySelectorAll('input[name="user"]:checked') || []);
+            if (selectedOptions.length) {
+                const emails = selectedOptions.map(o => o.dataset.email || o.closest('label').textContent.trim());
+                summaryUser.textContent = emails.join(', ');
+            } else {
+                summaryUser.textContent = 'Not selected';
+            }
+        }
+
+        // Function to show notification
+        function showNotification(message, type = 'success') {
+            // Remove any existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+                <button class="close-notification" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; margin-left: auto;">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Add keyframe animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                .notification {
+                    animation: slideIn 0.3s ease;
+                    display: flex !important;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Add close button functionality
+            notification.querySelector('.close-notification').addEventListener('click', function() {
+                notification.remove();
+            });
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Form validation
+        function validateForm() {
+            const project = projectSelect.value;
+            const selected = Array.from(userContainer.querySelectorAll('input[name="user"]:checked'));
+
+            if (!project) {
+                showNotification('Please select a project.', 'error');
+                projectSelect.focus();
+                return false;
+            }
+
+            if (!selected.length) {
+                showNotification('Please select at least one user.', 'error');
+                userContainer.focus();
+                return false;
+            }
+
+            // Check if any selected user is already assigned to this project (local demo)
+            const existingAssignments = JSON.parse(localStorage.getItem('immoAssignments') || '{}');
+            const duplicates = selected.map(s => s.value).filter(uid => existingAssignments[`${project}-${uid}`]);
+            if (duplicates.length) {
+                if (!confirm('One or more selected users are already assigned to this project. Do you want to proceed anyway?')) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // Save assignment to local storage (for demo purposes)
+        function saveAssignment(projectId, userId, userEmail, role) {
+            const assignmentKey = `${projectId}-${userId}`;
+            const existingAssignments = JSON.parse(localStorage.getItem('immoAssignments') || '{}');
+            
+            const projectName = projectData[projectId] ? projectData[projectId].name : 'Unknown Project';
+            const assignment = {
+                projectId,
+                projectName,
+                userId,
+                userEmail,
+                role,
+                date: new Date().toISOString(),
+                displayDate: 'Just now'
+            };
+            
+            existingAssignments[assignmentKey] = assignment;
+            localStorage.setItem('immoAssignments', JSON.stringify(existingAssignments));
+            
+            return assignment;
+        }
+
+        // Load recent assignments
+        function loadRecentAssignments() {
+            const assignmentsList = document.getElementById('assignments-list');
+            const existingAssignments = JSON.parse(localStorage.getItem('immoAssignments') || '{}');
+            
+            // Clear existing demo cards
+            assignmentsList.innerHTML = '';
+            
+            // Get assignments and sort by date
+            const assignments = Object.values(existingAssignments)
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 6); // Show only 6 most recent
+            
+            if (assignments.length === 0) {
+                assignmentsList.innerHTML = `
+                    <div class="assignment-card" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                        <i class="fas fa-user-plus" style="font-size: 2rem; color: #ddd; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #999; margin-bottom: 0.5rem;">No Recent Assignments</h4>
+                        <p style="color: #777; font-size: 0.9rem;">Assignments you make will appear here</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Format date for display
+            assignments.forEach(assignment => {
+                const date = new Date(assignment.date);
+                const now = new Date();
+                const diffMs = now - date;
+                const diffMins = Math.floor(diffMs / 60000);
+                const diffHours = Math.floor(diffMs / 3600000);
+                const diffDays = Math.floor(diffMs / 86400000);
+                
+                let displayDate;
+                if (diffMins < 60) {
+                    displayDate = `${diffMins} min ago`;
+                } else if (diffHours < 24) {
+                    displayDate = `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+                } else {
+                    displayDate = `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+                }
+                
+                assignment.displayDate = displayDate;
+                
+                // Get role display name
+                let roleDisplay = assignment.role;
+                if (assignment.role === 'A_COMMANDE') roleDisplay = 'Promoteur';
+                else if (assignment.role === 'A_DESIGNE') roleDisplay = 'Architecte';
+                else if (assignment.role === 'TRAVAILLE_SUR') roleDisplay = 'Sous-traitant';
+                
+                const card = document.createElement('div');
+                card.className = 'assignment-card';
+                card.innerHTML = `
+                    <div class="assignment-header">
+                        <div class="assignment-project">${assignment.projectName}</div>
+                        <div class="assignment-date">${displayDate}</div>
+                    </div>
+                    <div class="assignment-details">
+                        <i class="fas fa-user"></i>
+                        <span>${assignment.userEmail}</span>
+                    </div>
+                    <div class="assignment-details">
+                        <i class="fas fa-tag"></i>
+                        <span>${roleDisplay}</span>
+                    </div>
+                `;
+                
+                assignmentsList.appendChild(card);
+            });
+        }
+
+        // Reset form function
+        window.resetForm = function() {
+            if (confirm('Are you sure you want to reset the form? All entered data will be lost.')) {
+                assignForm.reset();
+                updateRole();
+                updateProjectDetails();
+                updateUserSummary();
+                showNotification('Form has been reset.', 'info');
+            }
+        };
+
+        // Event Listeners
+        // Listen for checkbox changes inside the container
+        userContainer.addEventListener('change', function(e) {
+            if (e.target && e.target.name === 'user') updateRole();
+        });
+        projectSelect.addEventListener('change', updateProjectDetails);
+        
+        // Initialize role on page load
+        updateRole();
+        updateProjectDetails();
+        loadRecentAssignments();
+        
+        // Form submit handler — perform real POST to server
+        assignForm.addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Disable submit to prevent double-submit
+            const submitBtn = this.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Assigning...';
+            }
+
+            // Let the browser submit the form normally (server will handle linking)
+            // No e.preventDefault() here so the POST goes to /admin/link/
+            return true;
+        });
+        
+        // Add keyboard shortcuts info
+        console.log('Assignment Shortcuts:\n- Ctrl + S: Save/Submit\n- Ctrl + R: Reset form\n- Escape: Cancel');
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl + S to submit form
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                assignForm.dispatchEvent(new Event('submit'));
+            }
+            
+            // Ctrl + R to reset form
+            if (e.ctrlKey && e.key === 'r') {
+                e.preventDefault();
+                resetForm();
+            }
+        });
+    });
+</script>
+</body>
+</html>

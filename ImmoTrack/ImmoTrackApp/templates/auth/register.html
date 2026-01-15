@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register – ImmoTrack</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            width: 360px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,.1);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #2d89ef;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .error { color: red; }
+        .success { color: green; }
+        .hidden { display: none; }
+        .link-note { margin-top: 15px; }
+    </style>
+</head>
+
+<body>
+<div class="box">
+
+    <h2>Create an account</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if success %}
+        <p class="success">{{ success }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Full Name -->
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" type="text" required>
+
+        <!-- Email -->
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <!-- Password -->
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+
+        <!-- Role -->
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+            <option value="" disabled selected>Select a role</option>
+            <option value="PROMOTEUR">Promoteur</option>
+            <option value="ARCHITECTE">Architecte</option>
+            <option value="SOUS_TRAITANT">Sous-traitant</option>
+        </select>
+
+        <!-- Sous-traitant specific fields -->
+        <div id="sous-fields" class="hidden">
+
+            <label for="entreprise">Company</label>
+            <input id="entreprise" name="entreprise" type="text">
+
+            <label for="domaine">Work domain</label>
+            <input id="domaine" name="domaine" type="text" placeholder="Electricity, Plumbing, Masonry...">
+
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p class="link-note">
+        Already have an account?
+        <a href="/login/">Login</a>
+    </p>
+
+</div>
+
+<script>
+    const roleSelect = document.getElementById("role");
+    const sousFields = document.getElementById("sous-fields");
+
+    function toggleSousFields() {
+        if (roleSelect.value === "SOUS_TRAITANT") {
+            sousFields.classList.remove("hidden");
+        } else {
+            sousFields.classList.add("hidden");
+        }
+    }
+
+    roleSelect.addEventListener("change", toggleSousFields);
+    toggleSousFields();
+</script>
+
+</body>
+</html>

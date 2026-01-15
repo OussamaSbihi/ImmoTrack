@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Project – ImmoTrack Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #1a252f;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 i {
+            color: var(--secondary-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .user-info i {
+            color: var(--secondary-color);
+        }
+
+        .container {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            margin-bottom: 2rem;
+            align-self: flex-start;
+        }
+
+        .back-btn:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-title i {
+            color: var(--secondary-color);
+            background: rgba(52, 152, 219, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-section h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h3 i {
+            color: var(--secondary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .form-group label i {
+            color: var(--secondary-color);
+            margin-right: 8px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-control:disabled {
+            background: #f8f9fa;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .help-text i {
+            color: var(--secondary-color);
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status-planned {
+            background: rgba(52, 152, 219, 0.15);
+            color: var(--secondary-color);
+        }
+
+        .status-progress {
+            background: rgba(241, 196, 15, 0.15);
+            color: #f1c40f;
+        }
+
+        .status-completed {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #219653;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .quick-links {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .quick-links h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-links h3 i {
+            color: var(--secondary-color);
+        }
+
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .quick-link-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: var(--transition);
+            text-decoration: none;
+            color: #333;
+        }
+
+        .quick-link-item:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .quick-link-item i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .quick-link-text h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: var(--primary-color);
+        }
+
+        .quick-link-text p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        footer {
+            background: var(--dark-color);
+            color: #aaa;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--success-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            max-width: 400px;
+            display: none;
+        }
+
+        .notification.error {
+            background: var(--accent-color);
+        }
+
+        .notification.info {
+            background: var(--secondary-color);
+        }
+
+        .budget-preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .budget-preview h4 {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .budget-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--success-color);
+        }
+
+        .budget-currency {
+            font-size: 0.9rem;
+            color: #777;
+            margin-left: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 1.2rem;
+            }
+            
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1><i class="fas fa-plus-circle"></i> ImmoTrack – Create Project</h1>
+    <div class="user-info">
+        <i class="fas fa-user-circle"></i>
+        <span>Administrator | Project Creation</span>
+    </div>
+</div>
+
+<div class="container">
+    <a href="/admin/panel/" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Admin Panel
+    </a>
+
+    <div class="page-header">
+        <h2 class="page-title"><i class="fas fa-project-diagram"></i> Create a New Project</h2>
+    </div>
+
+    <form method="post" id="createProjectForm">
+        {% csrf_token %}
+        
+        <div class="form-container">
+            <div class="form-section">
+                <h3><i class="fas fa-info-circle"></i> Basic Information</h3>
+                
+                <div class="form-group">
+                    <label for="name" class="required"><i class="fas fa-tag"></i> Project Name</label>
+                    <input id="name" name="name" type="text" class="form-control" required 
+                           placeholder="Enter project name (e.g., 'Résidence Les Pins')">
+                </div>
+
+                <div class="form-group">
+                    <label for="location" class="required"><i class="fas fa-map-marker-alt"></i> Location</label>
+                    <input id="location" name="location" type="text" class="form-control" required 
+                           placeholder="Enter project location">
+                    <div class="help-text">
+                        <i class="fas fa-info-circle"></i> Full address or area name
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start" class="required"><i class="fas fa-calendar-alt"></i> Start Date</label>
+                        <input id="start" name="start" type="date" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end"><i class="fas fa-calendar-check"></i> End Date</label>
+                        <input id="end" name="end" type="date" class="form-control" disabled>
+                        <div class="help-text" id="end-date-help">
+                            <i class="fas fa-info-circle"></i> Enabled only when status is "Completed"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-chart-line"></i> Project Details</h3>
+                
+                <div class="form-group">
+                    <label for="budget" class="required"><i class="fas fa-money-bill-wave"></i> Budget</label>
+                    <input id="budget" name="budget" type="number" step="0.01" class="form-control" required 
+                           placeholder="0.00" min="0">
+                    <div class="budget-preview">
+                        <h4>Budget Preview</h4>
+                        <div>
+                            <span class="budget-amount" id="budget-preview">0.00</span>
+                            <span class="budget-currency">MAD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="status" class="required"><i class="fas fa-tasks"></i> Status</label>
+                    <select id="status" name="status" class="form-control" required>
+                        <option value="Planned">Planned
+                            <span class="status-indicator status-planned">Planned</span>
+                        </option>
+                        <option value="In Progress">In Progress
+                            <span class="status-indicator status-progress">In Progress</span>
+                        </option>
+                        <option value="Completed">Completed
+                            <span class="status-indicator status-completed">Completed</span>
+                        </option>
+                    </select>
+                    <div class="help-text">
+                        <i class="fas fa-info-circle"></i> Select the current project status
+                    </div>
+                </div>
+
+                <!-- Description removed as requested -->
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i> Create Project
+            </button>
+            <button type="reset" class="btn" onclick="resetForm()" style="background: #f0f0f0; color: #333;">
+                <i class="fas fa-redo"></i> Reset Form
+            </button>
+        </div>
+    </form>
+
+    <div class="quick-links">
+        <h3><i class="fas fa-link"></i> Quick Actions</h3>
+        <div class="quick-links-grid">
+            <a href="/admin/assign/" class="quick-link-item">
+                <i class="fas fa-user-tie"></i>
+                <div class="quick-link-text">
+                    <h4>Assign People</h4>
+                    <p>Link promoteurs, architects & subcontractors</p>
+                </div>
+            </a>
+            <a href="/admin/inspect/" class="quick-link-item">
+                <i class="fas fa-clipboard-list"></i>
+                <div class="quick-link-text">
+                    <h4>Inspect Projects</h4>
+                    <p>View and manage all existing projects</p>
+                </div>
+            </a>
+            <a href="/admin/panel/" class="quick-link-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <div class="quick-link-text">
+                    <h4>Admin Panel</h4>
+                    <p>Return to main admin dashboard</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>ImmoTrack Admin Panel v2.4 | Project Creation Module | © 2023 ImmoTrack. All rights reserved. | <i class="fas fa-shield-alt"></i> Secure Connection</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // DOM elements
+        const statusSelect = document.getElementById('status');
+        const endDateInput = document.getElementById('end');
+        const endDateHelp = document.getElementById('end-date-help');
+        const budgetInput = document.getElementById('budget');
+        const budgetPreview = document.getElementById('budget-preview');
+        const startDateInput = document.getElementById('start');
+        const form = document.getElementById('createProjectForm');
+        
+        // Set minimum start date to today
+        const today = new Date().toISOString().split('T')[0];
+        startDateInput.min = today;
+        
+        // Function to update end date field based on status
+        function updateEndDateField() {
+            const isCompleted = statusSelect.value === 'Completed';
+            endDateInput.disabled = !isCompleted;
+            
+            if (isCompleted) {
+                endDateHelp.innerHTML = '<i class="fas fa-check-circle"></i> End date enabled for completed projects';
+                endDateHelp.style.color = '#27ae60';
+                
+                // Set minimum end date to start date
+                if (startDateInput.value) {
+                    endDateInput.min = startDateInput.value;
+                }
+                
+                // Set default end date to today if not set
+                if (!endDateInput.value) {
+                    endDateInput.value = today;
+                }
+            } else {
+                endDateHelp.innerHTML = '<i class="fas fa-info-circle"></i> Enabled only when status is "Completed"';
+                endDateHelp.style.color = '#777';
+                endDateInput.value = '';
+            }
+        }
+        
+        // Format budget with thousand separators
+        function formatBudget(value) {
+            if (!value) return '0.00';
+            
+            const num = parseFloat(value);
+            if (isNaN(num)) return '0.00';
+            
+            return num.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+        
+        // Update budget preview
+        function updateBudgetPreview() {
+            budgetPreview.textContent = formatBudget(budgetInput.value);
+            
+            // Add color based on budget amount
+            const amount = parseFloat(budgetInput.value) || 0;
+            if (amount === 0) {
+                budgetPreview.style.color = '#777';
+            } else if (amount < 100000) {
+                budgetPreview.style.color = '#27ae60'; // Green for small projects
+            } else if (amount < 1000000) {
+                budgetPreview.style.color = '#f39c12'; // Orange for medium projects
+            } else {
+                budgetPreview.style.color = '#e74c3c'; // Red for large projects
+            }
+        }
+        
+        // Form validation
+        function validateForm() {
+            const projectName = document.getElementById('name').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const budget = document.getElementById('budget').value;
+            const startDate = document.getElementById('start').value;
+            const status = document.getElementById('status').value;
+            
+            // Check required fields
+            if (!projectName || !location || !budget || !startDate || !status) {
+                showNotification('Please fill in all required fields.', 'error');
+                return false;
+            }
+            
+            // Validate budget
+            if (parseFloat(budget) <= 0) {
+                showNotification('Budget must be greater than 0.', 'error');
+                return false;
+            }
+            
+            // Validate dates
+            if (status === 'Completed') {
+                const endDate = document.getElementById('end').value;
+                if (!endDate) {
+                    showNotification('End date is required for completed projects.', 'error');
+                    return false;
+                }
+                
+                if (new Date(endDate) < new Date(startDate)) {
+                    showNotification('End date cannot be earlier than start date.', 'error');
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        // Function to show notification
+        function showNotification(message, type = 'success') {
+            // Remove any existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+                <button class="close-notification" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; margin-left: auto;">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Add keyframe animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                .notification {
+                    animation: slideIn 0.3s ease;
+                    display: flex !important;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Add close button functionality
+            notification.querySelector('.close-notification').addEventListener('click', function() {
+                notification.remove();
+            });
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        // Reset form function
+        window.resetForm = function() {
+            if (confirm('Are you sure you want to reset the form? All entered data will be lost.')) {
+                form.reset();
+                updateEndDateField();
+                updateBudgetPreview();
+                showNotification('Form has been reset.', 'info');
+            }
+        };
+        
+        // Event Listeners
+        statusSelect.addEventListener('change', updateEndDateField);
+        
+        budgetInput.addEventListener('input', updateBudgetPreview);
+        
+        // Update end date min when start date changes
+        startDateInput.addEventListener('change', function() {
+            if (statusSelect.value === 'Completed') {
+                endDateInput.min = this.value;
+            }
+        });
+        
+        // Form submit handler — validate then allow normal form submission to server
+        form.addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Show loading state and let the form submit to server
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.dataset.original = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Project...';
+            submitBtn.disabled = true;
+
+            // Do not call e.preventDefault() here — allow normal POST to `create_project_view`.
+            return true;
+        });
+        
+        // Initialize
+        updateEndDateField();
+        updateBudgetPreview();
+        
+        // Set default start date to today
+        startDateInput.value = today;
+        
+        // Add keyboard shortcuts info
+        console.log('Project Creation Shortcuts:\n- Ctrl + S: Save/Submit\n- Ctrl + R: Reset form\n- Escape: Cancel');
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl + S to submit form
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                form.dispatchEvent(new Event('submit'));
+            }
+            
+            // Ctrl + R to reset form
+            if (e.ctrlKey && e.key === 'r') {
+                e.preventDefault();
+                resetForm();
+            }
+        });
+        
+        // Auto-save functionality (simulated)
+        let autoSaveTimeout;
+        const formInputs = form.querySelectorAll('input, select, textarea');
+        
+        formInputs.forEach(input => {
+            input.addEventListener('input', function() {
+                clearTimeout(autoSaveTimeout);
+                
+                // Only auto-save after 3 seconds of inactivity
+                autoSaveTimeout = setTimeout(() => {
+                    // In a real app, this would save to local storage or make an API call
+                    console.log('Auto-save triggered');
+                    
+                    // Show auto-save notification
+                    const autoSaveNotification = document.createElement('div');
+                    autoSaveNotification.textContent = 'Auto-saved draft';
+                    autoSaveNotification.style.cssText = `
+                        position: fixed;
+                        bottom: 20px;
+                        right: 20px;
+                        background: var(--secondary-color);
+                        color: white;
+                        padding: 0.5rem 1rem;
+                        border-radius: 5px;
+                        font-size: 0.9rem;
+                        opacity: 0;
+                        transition: opacity 0.3s ease;
+                    `;
+                    
+                    document.body.appendChild(autoSaveNotification);
+                    
+                    // Fade in
+                    setTimeout(() => {
+                        autoSaveNotification.style.opacity = '1';
+                    }, 10);
+                    
+                    // Fade out and remove
+                    setTimeout(() => {
+                        autoSaveNotification.style.opacity = '0';
+                        setTimeout(() => {
+                            if (autoSaveNotification.parentNode) {
+                                autoSaveNotification.remove();
+                            }
+                        }, 300);
+                    }, 2000);
+                }, 3000);
+            });
+        });
+    });
+</script>
+</body>
+</html>

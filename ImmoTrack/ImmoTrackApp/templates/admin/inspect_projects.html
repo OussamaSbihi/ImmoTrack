@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects – ImmoTrack Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #3498db;
+        --accent-color: #e74c3c;
+        --success-color: #27ae60;
+        --warning-color: #f39c12;
+        --light-color: #ecf0f1;
+        --dark-color: #1a252f;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .header {
+        background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+        color: white;
+        padding: 1.5rem 2rem;
+        box-shadow: var(--shadow);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .header h1 i {
+        color: var(--secondary-color);
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+
+    .user-info i {
+        color: var(--secondary-color);
+    }
+
+    .container {
+        flex: 1;
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--primary-color);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        margin-bottom: 2rem;
+    }
+
+    .back-btn:hover {
+        background: var(--dark-color);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-title {
+        color: var(--primary-color);
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .page-title i {
+        color: var(--secondary-color);
+        background: rgba(52, 152, 219, 0.1);
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .stats-badge {
+        background: var(--secondary-color);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .filters-container {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 200px;
+    }
+
+    .filter-group label {
+        font-weight: 600;
+        color: #555;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .filter-group label i {
+        color: var(--secondary-color);
+    }
+
+    .filter-group select,
+    .filter-group input {
+        padding: 0.8rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+        background: white;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .filter-group select:focus,
+    .filter-group input:focus {
+        outline: none;
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    }
+
+    .btn-filter {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 5px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        align-self: flex-end;
+    }
+
+    .btn-filter:hover {
+        background: var(--dark-color);
+        transform: translateY(-2px);
+    }
+
+    .projects-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .project-card {
+        background: white;
+        border-radius: 10px;
+        padding: 1.8rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border-left: 4px solid var(--secondary-color);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .project-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .project-name {
+        color: var(--primary-color);
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .project-name i {
+        color: var(--secondary-color);
+    }
+
+    .project-location {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .project-location i {
+        color: var(--accent-color);
+    }
+
+    .project-status {
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-planned {
+        background: rgba(52, 152, 219, 0.15);
+        color: var(--secondary-color);
+    }
+
+    .status-progress {
+        background: rgba(241, 196, 15, 0.15);
+        color: #f1c40f;
+    }
+
+    .status-completed {
+        background: rgba(46, 204, 113, 0.15);
+        color: #2ecc71;
+    }
+
+    .project-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .detail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .detail-label {
+        font-size: 0.8rem;
+        color: #777;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .budget-value {
+        color: var(--success-color);
+    }
+
+    .project-team {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .team-label {
+        font-size: 0.85rem;
+        color: #777;
+        font-weight: 500;
+    }
+
+    .team-members {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .member-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .member-promoteur {
+        background: var(--secondary-color);
+    }
+
+    .member-architect {
+        background: #9b59b6;
+    }
+
+    .member-contractor {
+        background: #e67e22;
+    }
+
+    .member-more {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #f0f0f0;
+        color: #777;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .project-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .btn {
+        padding: 0.7rem 1.2rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        cursor: pointer;
+        flex: 1;
+        justify-content: center;
+    }
+
+    .btn-primary {
+        background: var(--secondary-color);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+    }
+
+    .btn-secondary {
+        background: #f0f0f0;
+        color: var(--primary-color);
+    }
+
+    .btn-secondary:hover {
+        background: #e0e0e0;
+        transform: translateY(-2px);
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+    }
+
+    .empty-state i {
+        font-size: 3.5rem;
+        color: #ddd;
+        margin-bottom: 1.5rem;
+    }
+
+    .empty-state h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: #999;
+    }
+
+    .empty-state p {
+        color: #777;
+        margin-bottom: 1.5rem;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .btn-create {
+        background: var(--success-color);
+        color: white;
+        padding: 0.9rem 1.8rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-create:hover {
+        background: #219653;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 2rem;
+    }
+
+    .page-btn {
+        padding: 0.7rem 1rem;
+        border-radius: 5px;
+        background: white;
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        border: 1px solid #ddd;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .page-btn.active {
+        background: var(--secondary-color);
+        color: white;
+        border-color: var(--secondary-color);
+    }
+
+    .page-btn:hover:not(.active) {
+        background: #f0f0f0;
+        transform: translateY(-2px);
+    }
+
+    footer {
+        background: var(--dark-color);
+        color: #aaa;
+        text-align: center;
+        padding: 1.5rem;
+        font-size: 0.9rem;
+        margin-top: auto;
+    }
+
+    .notification {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: var(--success-color);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 5px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 1000;
+        max-width: 400px;
+        display: none;
+    }
+
+    .notification.error {
+        background: var(--accent-color);
+    }
+
+    .notification.info {
+        background: var(--secondary-color);
+    }
+
+    .progress-bar {
+        height: 6px;
+        background: #f0f0f0;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-top: 0.5rem;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--secondary-color);
+        border-radius: 3px;
+        transition: width 0.5s ease;
+    }
+
+    .card-overlay {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        clip-path: polygon(100% 0, 0 0, 100% 100%);
+        opacity: 0.1;
+    }
+
+    .project-card-hidden {
+        display: none;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    .project-card-visible {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .animate-progress {
+        transition: width 1.5s ease-in-out;
+    }
+
+    @media (max-width: 768px) {
+        .header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+            padding: 1.2rem;
+        }
+        
+        .container {
+            padding: 1.5rem;
+        }
+        
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .filters-container {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .filter-group {
+            min-width: 100%;
+        }
+        
+        .btn-filter {
+            align-self: stretch;
+            justify-content: center;
+        }
+        
+        .projects-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .project-actions {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1><i class="fas fa-project-diagram"></i> ImmoTrack – Projects</h1>
+    <div class="user-info">
+        <i class="fas fa-user-circle"></i>
+        <span>Administrator | Projects Management</span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <h2 class="page-title"><i class="fas fa-clipboard-list"></i> All Projects</h2>
+        <div class="stats-badge">
+            <i class="fas fa-layer-group"></i>
+            <span id="projects-count">{{ projects|length }}</span> Projects
+        </div>
+    </div>
+
+    <div class="filters-container">
+        <div class="filter-group">
+            <label for="status-filter"><i class="fas fa-filter"></i> Filter by Status</label>
+            <select id="status-filter">
+                <option value="all">All Statuses</option>
+                <option value="Planned">Planned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="search-filter"><i class="fas fa-search"></i> Search Projects</label>
+            <input type="text" id="search-filter" placeholder="Search by name or location...">
+        </div>
+        <button class="btn-filter" id="apply-filters">
+            <i class="fas fa-filter"></i> Apply Filters
+        </button>
+    </div>
+
+    {% if projects %}
+    <div class="projects-container" id="projects-list">
+        {% for project in projects %}
+        <div class="project-card project-card-hidden" 
+             data-status="{{ project.status }}" 
+             data-name="{{ project.name|lower }}" 
+             data-location="{{ project.location|lower }}"
+             data-progress="{% cycle '35' '65' '80' '45' '90' %}">
+            <div class="card-overlay"></div>
+            
+            <div class="project-card-header">
+                <div class="project-header-content">
+                    <h3 class="project-name">
+                        <i class="fas fa-building"></i>
+                        {{ project.name }}
+                    </h3>
+                    <div class="project-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ project.location }}
+                    </div>
+                </div>
+                <span class="project-status 
+                    {% if project.status == 'Completed' %}status-completed
+                    {% elif project.status == 'In Progress' %}status-progress
+                    {% else %}status-planned{% endif %}">
+                    {{ project.status }}
+                </span>
+            </div>
+
+            {% if project.status == "In Progress" %}
+            <div class="progress-bar">
+                <div class="progress-fill" data-progress="{% cycle '35' '65' '80' '45' '90' %}"></div>
+            </div>
+            {% endif %}
+
+            <div class="project-details">
+                <div class="detail-item">
+                    <span class="detail-label">Budget</span>
+                    <span class="detail-value budget-value">{{ project.budget|floatformat:2 }} €</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Start Date</span>
+                    <span class="detail-value">{{ project.start_date }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">End Date</span>
+                    <span class="detail-value">{{ project.end_date|default:"Not set" }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Team Size</span>
+                    <span class="detail-value">{% cycle '3' '5' '8' '2' '6' %} members</span>
+                </div>
+            </div>
+
+            <div class="project-team">
+                <span class="team-label">Team:</span>
+                <div class="team-members">
+                    <div class="member-avatar member-promoteur">P</div>
+                    <div class="member-avatar member-architect">A</div>
+                    <div class="member-avatar member-contractor">S</div>
+                    <div class="member-more">+{% cycle '1' '2' '5' '0' '3' %}</div>
+                </div>
+            </div>
+
+            <div class="project-actions">
+                <a href="/admin/inspect/{{ project.id }}/" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Inspect
+                </a>
+                <a href="/admin/assign/" class="btn btn-secondary">
+                    <i class="fas fa-user-plus"></i> Assign
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="pagination">
+        <a href="#" class="page-btn"><i class="fas fa-chevron-left"></i> Previous</a>
+        <a href="#" class="page-btn active">1</a>
+        <a href="#" class="page-btn">2</a>
+        <a href="#" class="page-btn">3</a>
+        <a href="#" class="page-btn">Next <i class="fas fa-chevron-right"></i></a>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <h3>No Projects Found</h3>
+        <p>There are no projects in the system yet. Create your first project to get started.</p>
+        <a href="/admin/create-project/" class="btn-create">
+            <i class="fas fa-plus-circle"></i> Create New Project
+        </a>
+    </div>
+    {% endif %}
+
+    <div class="action-buttons">
+        <a href="/admin/create-project/" class="btn-create">
+            <i class="fas fa-plus-circle"></i> Create New Project
+        </a>
+        <a href="/admin/panel/" class="back-btn back-to-dashboard">
+            <i class="fas fa-tachometer-alt"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<footer>
+    <p>ImmoTrack Admin Panel v2.4 | Projects Management Module | © 2023 ImmoTrack. All rights reserved. | <i class="fas fa-shield-alt"></i> Secure Connection</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // DOM elements
+        const statusFilter = document.getElementById('status-filter');
+        const searchFilter = document.getElementById('search-filter');
+        const applyFiltersBtn = document.getElementById('apply-filters');
+        const projectsList = document.getElementById('projects-list');
+        const projectsCount = document.getElementById('projects-count');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        // Function to show notification
+        function showNotification(message, type = 'success') {
+            // Remove any existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+                <button class="close-notification">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Add keyframe animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                .notification {
+                    animation: slideIn 0.3s ease;
+                    display: flex !important;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Add close button functionality
+            notification.querySelector('.close-notification').addEventListener('click', function() {
+                notification.remove();
+            });
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Function to filter projects
+        function filterProjects() {
+            const status = statusFilter.value;
+            const searchTerm = searchFilter.value.toLowerCase();
+            
+            let visibleCount = 0;
+            
+            projectCards.forEach((card, index) => {
+                const cardStatus = card.getAttribute('data-status');
+                const cardName = card.getAttribute('data-name');
+                const cardLocation = card.getAttribute('data-location');
+                
+                let shouldShow = true;
+                
+                // Apply status filter
+                if (status !== 'all' && cardStatus !== status) {
+                    shouldShow = false;
+                }
+                
+                // Apply search filter
+                if (searchTerm && !cardName.includes(searchTerm) && !cardLocation.includes(searchTerm)) {
+                    shouldShow = false;
+                }
+                
+                if (shouldShow) {
+                    card.classList.remove('project-card-hidden');
+                    card.classList.add('project-card-visible');
+                    visibleCount++;
+                    
+                    // Add staggered animation
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    }, index * 50);
+                } else {
+                    card.classList.remove('project-card-visible');
+                    card.classList.add('project-card-hidden');
+                }
+            });
+            
+            // Update count
+            projectsCount.textContent = visibleCount;
+            
+            // Show empty state if no projects visible
+            const emptyState = document.querySelector('.empty-state');
+            if (visibleCount === 0 && projectCards.length > 0) {
+                if (!emptyState) {
+                    const emptyStateDiv = document.createElement('div');
+                    emptyStateDiv.className = 'empty-state';
+                    emptyStateDiv.innerHTML = `
+                        <i class="fas fa-search"></i>
+                        <h3>No Projects Match Your Filters</h3>
+                        <p>Try adjusting your filters or search terms.</p>
+                        <button id="clear-filters" class="btn-create">
+                            <i class="fas fa-times"></i> Clear Filters
+                        </button>
+                    `;
+                    
+                    if (projectsList) {
+                        projectsList.parentNode.insertBefore(emptyStateDiv, projectsList);
+                        projectsList.style.display = 'none';
+                        
+                        // Add event listener to clear filters button
+                        document.getElementById('clear-filters').addEventListener('click', function() {
+                            statusFilter.value = 'all';
+                            searchFilter.value = '';
+                            filterProjects();
+                            projectsList.style.display = 'grid';
+                            emptyStateDiv.remove();
+                        });
+                    }
+                }
+            } else if (emptyState && visibleCount > 0) {
+                emptyState.remove();
+                if (projectsList) {
+                    projectsList.style.display = 'grid';
+                }
+            }
+        }
+
+        // Function to animate progress bars
+        function animateProgressBars() {
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                const progress = bar.getAttribute('data-progress');
+                if (progress) {
+                    bar.style.width = '0';
+                    
+                    setTimeout(() => {
+                        bar.classList.add('animate-progress');
+                        bar.style.width = progress + '%';
+                    }, 300);
+                }
+            });
+        }
+
+        // Initialize cards as visible
+        projectCards.forEach((card, index) => {
+            card.classList.remove('project-card-hidden');
+            card.classList.add('project-card-visible');
+            
+            // Add staggered animation
+            setTimeout(() => {
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            }, index * 100);
+        });
+
+        // Animate progress bars after cards load
+        setTimeout(animateProgressBars, 500);
+
+        // Event listeners
+        if (applyFiltersBtn) {
+            applyFiltersBtn.addEventListener('click', filterProjects);
+        }
+        
+        if (searchFilter) {
+            searchFilter.addEventListener('input', filterProjects);
+        }
+        
+        if (statusFilter) {
+            statusFilter.addEventListener('change', filterProjects);
+        }
+
+        // Add click animation to project cards
+        projectCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Don't trigger if clicking on buttons or links
+                if (!e.target.closest('a') && !e.target.closest('button')) {
+                    const inspectLink = this.querySelector('a.btn-primary');
+                    if (inspectLink) {
+                        // Add click effect
+                        this.style.transform = 'scale(0.98)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 150);
+                        
+                        // Navigate to inspect page after delay
+                        setTimeout(() => {
+                            window.location.href = inspectLink.href;
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        // Add status count to filter options
+        function updateStatusCounts() {
+            const statusCounts = {
+                'Planned': 0,
+                'In Progress': 0,
+                'Completed': 0,
+                'all': projectCards.length
+            };
+            
+            projectCards.forEach(card => {
+                const status = card.getAttribute('data-status');
+                if (statusCounts[status] !== undefined) {
+                    statusCounts[status]++;
+                }
+            });
+            
+            // Update filter options with counts
+            const filterOptions = statusFilter.querySelectorAll('option');
+            filterOptions.forEach(option => {
+                const value = option.value;
+                if (statusCounts[value] !== undefined) {
+                    const text = option.textContent.replace(/\(\d+\)/, '').trim();
+                    option.text = `${text} (${statusCounts[value]})`;
+                }
+            });
+        }
+        
+        // Initialize status counts
+        updateStatusCounts();
+    });
+</script>
+</body>
+</html>

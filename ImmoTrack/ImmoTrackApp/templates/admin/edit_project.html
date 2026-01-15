@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Project</title>
+</head>
+<body>
+
+<h2>Edit {{ project.name }}</h2>
+
+<form method="post">
+{% csrf_token %}
+
+<label for="status">Status</label><br>
+<select id="status" name="status">
+  <option {% if project.status == "Planned" %}selected{% endif %}>Planned</option>
+  <option {% if project.status == "In Progress" %}selected{% endif %}>In Progress</option>
+  <option {% if project.status == "Completed" %}selected{% endif %}>Completed</option>
+</select><br><br>
+
+<label for="budget">Budget</label><br>
+<input id="budget" name="budget" type="number" value="{{ project.budget }}"><br><br>
+
+<label for="start">Start date</label><br>
+<input id="start" name="start" type="date" value="{{ project.start_date }}"><br><br>
+
+<label for="end">End date</label><br>
+<input id="end" name="end" type="date" value="{{ project.end_date }}"><br><br>
+
+<button type="submit">Save</button>
+
+</form>
+
+</body>
+</html>
